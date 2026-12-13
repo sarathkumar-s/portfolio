@@ -1,4 +1,24 @@
-const menu = document.querySelector('.menu');
-const nav = document.querySelector('.top nav');
-menu?.addEventListener('click', () => nav.classList.toggle('open'));
-nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#primary-nav');
+
+function closeNavigation() {
+  if (!menuButton || !navigation) return;
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open navigation');
+  navigation.classList.remove('is-open');
+}
+
+menuButton?.addEventListener('click', () => {
+  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+  navigation?.classList.toggle('is-open', !isOpen);
+});
+
+navigation?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', closeNavigation);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeNavigation();
+});
