@@ -1,12 +1,12 @@
 # Sarath Kumar Srinivasan — Portfolio
 
-A responsive, static portfolio for GitHub Pages. Built with HTML, CSS and vanilla JavaScript; no build step or framework is required.
+A responsive portfolio for GitHub Pages with switchable light and dark themes. Built with HTML, CSS and vanilla JavaScript; no build step or framework is required.
 
 ## Files
 
 - `index.html` — page content and metadata
 - `styles.css` — layout, visual styling and responsive breakpoints
-- `script.js` — accessible mobile navigation
+- `script.js` — accessible mobile navigation and persistent light/dark theme toggle
 - `assets/favicon.svg` — browser tab icon
 
 ## Publish with GitHub Pages
@@ -27,6 +27,10 @@ For a repository with a different name, the published URL will normally use the 
 - The Clarity RCM entry intentionally uses only the general role description present in the supplied template. Add specific responsibilities or outcomes when you are ready.
 - The “Selected impact” cards summarize accomplishments already included in the supplied career history; they are not presented as independent personal projects.
 
+## Appearance
+
+The site opens in light mode. Use the theme switch in the header to change between light and dark modes; your choice is saved in the browser. The palette uses a calm slate-and-teal combination in light mode and midnight navy with mint accents in dark mode.
+
 ## Customize
 
-Edit the text in `index.html`. Adjust colors and spacing at the top of `styles.css` in the `:root` section. No dependencies need to be installed.
+Edit the text in `index.html`. Adjust the light and dark color tokens at the top of `styles.css` under `:root` and `:root[data-theme="dark"]`. No dependencies need to be installed.
